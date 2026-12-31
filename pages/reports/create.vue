@@ -1,0 +1,1 @@
+<template><div class="page max-w-xl"><h1 class="mb-6 text-3xl">Laporkan sampah</h1><p v-if="!useMe().value" class="-mt-4 mb-6 text-muted">Tidak perlu akun. Admin memeriksa laporan sebelum tampil di peta.</p><ReportForm /></div></template>

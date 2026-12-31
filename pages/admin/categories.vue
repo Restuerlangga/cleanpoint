@@ -1,0 +1,7 @@
+<template><div class="page max-w-3xl"><h1 class="mb-6 text-3xl">Kategori sampah</h1><form class="card mb-6 grid gap-3 p-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end" @submit.prevent="add"><label class="text-sm font-semibold">Nama<input v-model="name" class="field mt-1" maxlength="40"></label><label class="text-sm font-semibold">Keterangan<input v-model="description" class="field mt-1" maxlength="200"></label><button class="btn btn-main" :disabled="busy">Tambah</button></form>
+  <LoadState :loading="loading" :error="error" :has="!!data" @retry="reload"><ul class="card divide-y divide-line"><li v-for="c in data" :key="c.id" class="flex items-center gap-3 p-4"><span class="mr-auto"><strong>{{ c.name }}</strong><span class="block text-sm text-muted">{{ c.used }} laporan{{ c.active ? '' : ', nonaktif' }}</span></span><button class="btn" :disabled="busy" @click="flip(c)">{{ c.active ? 'Nonaktifkan' : 'Aktifkan' }}</button></li></ul></LoadState></div></template>
+<script setup lang="ts">
+const name = ref(''), description = ref(''), { busy, send } = useSend(), { data, loading, error, reload } = useLoad<any[]>(() => '/api/admin/categories')
+async function add() { if (await send('/api/admin/categories', 'POST', { name: name.value, description: description.value }, 'Kategori ditambahkan.')) { name.value = description.value = ''; reload() } }
+async function flip(c: any) { if (await send(`/api/admin/categories/${c.id}`, 'PATCH', { active: !c.active }, 'Kategori diperbarui.')) reload() }
+</script>

@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { @apply bg-paper text-ink antialiased; }
+  h1, h2, h3 { @apply font-bold tracking-tight; text-wrap: balance; }
+  :focus-visible { outline: 3px solid #E59A1C; outline-offset: 2px; }
+}
+@layer components {
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 py-2 text-center font-semibold transition-colors hover:border-ink disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-main { @apply border-forest bg-forest text-white hover:border-forest-dark hover:bg-forest-dark; }
+  .btn-bad { @apply text-bad hover:border-bad; }
+  .card { @apply rounded-xl border border-line bg-white; }
+  .field { @apply min-h-11 w-full rounded-lg border border-[#8B9890] bg-white px-3 py-2; }
+  .label { @apply mb-1.5 block font-semibold; }
+  .hint { @apply mt-1 text-sm text-muted; }
+  .page { @apply mx-auto w-full max-w-6xl px-4 py-8 sm:px-6; }
+  .link { @apply font-semibold text-forest underline underline-offset-2; }
+}
+.leaflet-container { font: inherit; background: #E8EDE9; z-index: 0; }
+.pin { display: grid; place-items: center; width: 32px; height: 32px; border: 3px solid #fff; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 1px 5px rgb(0 0 0 / .45); color: #fff; font: 800 15px/1 system-ui; }
+.pin span { transform: rotate(45deg); }
+.pin.on { width: 42px; height: 42px; margin: -10px 0 0 -5px; }
+.cluster { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #1B6B4B; color: #fff; border: 3px solid #A3D977; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
